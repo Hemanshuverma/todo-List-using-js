@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+font-family:'Times New Roman', Times, serif;        
+    }
+    .todo-grid,
+    .todo-input-grid
+    {
+        display: grid;
+        grid-template-columns: 200px 150px 100px;
+        column-gap:10px;
+        row-gap: 10px;
+        
+       
+    }
+    .todo-input-grid{
+        margin-bottom: 10px;
+    }
+    .gridtype{
+        padding: 10px;
+        font-size: 15px;
+    }
+    .color-button{
+        background-color: rgb(149, 249, 0);
+        font-size: 15px;
+
+    }
+    .delete-color{
+        padding:10px;
+    
+    }
+    .gridtype{
+        font-size: 15px;
+    }
+    .hello-red{
+        background-color: red;
+    }
+    
+
+    
+
+
+</style>
+<body>
+    <h1>Todo list</h1>
+    <div class="todo-input-grid">
+    <input placeholder="Todo list " type="text" class="js-input gridtype" >
+    <input class="js-due-date-input gridtype " type="date">
+    <button onclick="element() " class="color-button" >Add</button>
+    <div class="js-print-array todo-grid"></div>
+    </div>
+    <script>
+        const elementTodo=[{
+            name:"",
+            dueDate:"",
+        }];
+       
+        function renderList(){
+           let todoListHTML='';
+        for (let i=1;i < elementTodo.length;i++){
+             const todoobject=elementTodo[i];
+             const { name , dueDate}=todoobject;
+             const html=`<div class=" delete-color ">${name}</div> 
+             <div class=" delete-color">${dueDate}</div>
+                <button class="delete-color  hello-red" onclick="elementTodo.splice(${i},1);
+                renderList();
+                ">Delete</button>
+                    `;
+             todoListHTML+=html;
+
+             }
+             document.querySelector('.js-print-array').innerHTML= todoListHTML;
+        }
+       function element(){
+
+         const valueFromInput=document.querySelector('.js-input').value;
+         const name=valueFromInput;
+         const dateInputElement=document.querySelector('.js-due-date-input');
+         const dueDate=dateInputElement.value;
+
+        elementTodo.push({
+            name:name,
+            dueDate:dueDate,
+        });
+        console.log(elementTodo);
+
+        document.querySelector('.js-input').value='';
+       renderList();
+
+        }
+
+         
+
+
+       
+      
+
+      
+
+    </script>
+</body>
+</html>
